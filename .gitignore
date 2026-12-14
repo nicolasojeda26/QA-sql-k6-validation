@@ -1,0 +1,5 @@
+node_modules/
+k6-summary.json
+*.log
+.DS_Store
+Thumbs.db

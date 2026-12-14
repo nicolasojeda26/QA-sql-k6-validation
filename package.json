@@ -1,0 +1,23 @@
+{
+  "name": "qa-sql-k6-validation",
+  "version": "1.0.0",
+  "description": "Suite automatizada de validación de integridad de datos en SQL (sql.js) y pruebas de rendimiento/carga con k6 + CI en GitHub Actions.",
+  "type": "module",
+  "author": "Nicolás Ojeda",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "npm run test:sql",
+    "test:sql": "node --test --test-reporter=spec tests/sql-integrity.test.mjs",
+    "audit:sql": "node sql-qa/runner.mjs",
+    "start:mock": "node mock-server/server.mjs",
+    "test:k6:smoke": "k6 run --summary-export=k6-summary.json k6/smoke.js",
+    "test:k6:load": "k6 run k6/load.js",
+    "test:k6:stress": "k6 run k6/stress.js"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  }
+}
